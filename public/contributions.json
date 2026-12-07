@@ -1,6 +1,6 @@
 {
   "username": "HatefulRock",
-  "totalContributions": 2001,
+  "totalContributions": 2000,
   "weeks": [
     {
       "days": [
@@ -1670,6 +1670,10 @@
       "days": [
         {
           "date": "2026-12-06",
+          "count": 0
+        },
+        {
+          "date": "2026-12-07",
           "count": 0
         }
       ]
