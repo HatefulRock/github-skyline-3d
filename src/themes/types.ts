@@ -42,6 +42,11 @@ export interface Landmark {
    *  tall it tiles. The map carries its own colour, so the piece's `emissive`
    *  tint is ignored when this is set. */
   windows?: { u: number; v: number; intensity?: number }
+  /** Swings the piece about its base on the scene clock, like a searchlight.
+   *  `x`/`z` are amplitudes in radians added to `rotation`; `phase` (0..1)
+   *  offsets it within the loop so neighbours don't move in step. One full
+   *  back-and-forth per scene loop, so the README animation stays seamless. */
+  sweep?: { x?: number; z?: number; phase?: number }
 }
 
 export interface Palette {

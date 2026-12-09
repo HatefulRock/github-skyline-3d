@@ -1,6 +1,8 @@
-import { useEffect, useMemo } from "react"
-import { RepeatWrapping, type Texture } from "three"
+import { useFrame } from "@react-three/fiber"
+import { useEffect, useMemo, useRef } from "react"
+import { type Group, RepeatWrapping, type Texture } from "three"
 import type { Landmark, Palette } from "../themes/types"
+import { sceneClock } from "./sceneClock"
 import { makeWindowTexture } from "./windowTexture"
 
 /** Renders one landmark piece.
@@ -34,6 +36,7 @@ function LandmarkMesh({
     emissiveIntensity = 0,
     envMapIntensity = 1.2,
     windows,
+    sweep,
   } = landmark
 
   // Each piece needs its own repeat, so it gets its own view of the shared
@@ -57,6 +60,15 @@ function LandmarkMesh({
   const ry = rotation?.y ?? 0
   const rz = rotation?.z ?? 0
 
+  const pivot = useRef<Group>(null)
+  useFrame(({ clock }) => {
+    if (!sweep || !pivot.current) return
+    // Exactly one back-and-forth per loop: the last frame runs into the first.
+    const a = Math.sin(2 * Math.PI * (sceneClock.now(clock.elapsedTime) / sceneClock.loopSeconds + (sweep.phase ?? 0)))
+    pivot.current.rotation.x = rx + (sweep.x ?? 0) * a
+    pivot.current.rotation.z = rz + (sweep.z ?? 0) * a
+  })
+
   // Round sections are generated square and squashed on z, so a "cylinder"
   // can still be a rectangular slab.
   const zSquash = type === "box" ? 1 : d / w
@@ -67,6 +79,7 @@ function LandmarkMesh({
 
   return (
     <group
+      ref={pivot}
       position={[origin.x + position.x * scale, position.y * scale, origin.z + position.z * scale]}
       rotation={[rx, ry, rz]}
     >
