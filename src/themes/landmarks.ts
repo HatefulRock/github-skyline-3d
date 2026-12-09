@@ -100,6 +100,8 @@ function mbsExtras(plot: number): Landmark[] {
       position: { x: -0.2 + (i % 2) * 0.4, y: DECK_Y + DECK_H, z: DECK_Z - 2.2 + i * 1.1 },
       size: { x: 0.035, y: 14, z: 0.035 }, sides: 6,
       rotation: { x: (i - 2) * 0.09, y: 0, z: (i % 2 ? 1 : -1) * 0.12 },
+      // A slow side-to-side sweep, each beam a fifth of a loop behind the last.
+      sweep: { z: 0.16, x: 0.05, phase: i / 5 },
       color: "#bfefff", emissive: i % 2 ? "#7fd8ff" : "#c7a6ff", emissiveIntensity: 2.2, roughness: 1, metalness: 0,
     })
   }
